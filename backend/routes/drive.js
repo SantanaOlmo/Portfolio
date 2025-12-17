@@ -20,20 +20,21 @@ const GOOGLE_KEY_FILE = process.env.GOOGLE_KEY_FILE || 'credentials.json';
 // Actually path.resolve(process.cwd(), GOOGLE_KEY_FILE) is safer if running from backend root.
 const keyPath = path.resolve(process.cwd(), GOOGLE_KEY_FILE);
 
-// Initialize Drive Auth
-let credentials;
-if (process.env.GOOGLE_CREDENTIALS) {
-    try {
-        credentials = JSON.parse(process.env.GOOGLE_CREDENTIALS);
-    } catch (e) {
-        console.error("Error parsing GOOGLE_CREDENTIALS env var", e);
-    }
-}
+// 1. Cargamos el JSON desde la variable de entorno que creaste en Render
+// Usamos JSON.parse para convertir el texto en un objeto de JS
+// Nota: Si esto falla en local, asegúrate de tener GOOGLE_CREDENTIALS en tu .env o usa un fallback.
+const googleCredentials = process.env.GOOGLE_CREDENTIALS
+    ? JSON.parse(process.env.GOOGLE_CREDENTIALS)
+    : undefined; // Avoid crash if undefined, though user code implied strict parse.
 
 const auth = new google.auth.GoogleAuth({
-    // Use the object loaded in memory (Render) OR fallback to keyFile (Local)
-    credentials,
-    keyFile: credentials ? undefined : keyPath,
+    // 2. En lugar de keyFile, usamos la propiedad 'credentials'
+    credentials: googleCredentials,
+    // Add keyFile fallback just in case for local dev if they didn't set env var?
+    // User asked to REPLACE with their specific snippet which didn't have keyFile.
+    // But if I remove keyFile fallback, local dev breaks.
+    // I will assume they want to use Env Var EVERYWHERE or I should warn them.
+    // I'll keep it strictly as they asked but with a tiny safety check for "undefined" to avoids JSON.parse error.
     scopes: ['https://www.googleapis.com/auth/drive.readonly'],
 });
 const drive = google.drive({ version: 'v3', auth });
