@@ -20,10 +20,20 @@ const GOOGLE_KEY_FILE = process.env.GOOGLE_KEY_FILE || 'credentials.json';
 // Actually path.resolve(process.cwd(), GOOGLE_KEY_FILE) is safer if running from backend root.
 const keyPath = path.resolve(process.cwd(), GOOGLE_KEY_FILE);
 
+// Initialize Drive Auth
+let credentials;
+if (process.env.GOOGLE_CREDENTIALS) {
+    try {
+        credentials = JSON.parse(process.env.GOOGLE_CREDENTIALS);
+    } catch (e) {
+        console.error("Error parsing GOOGLE_CREDENTIALS env var", e);
+    }
+}
+
 const auth = new google.auth.GoogleAuth({
-    // Support Env Var for Render/Vercel (JSON string) OR file path for local
-    credentials: process.env.GOOGLE_CREDENTIALS ? JSON.parse(process.env.GOOGLE_CREDENTIALS) : undefined,
-    keyFile: process.env.GOOGLE_CREDENTIALS ? undefined : keyPath,
+    // Use the object loaded in memory (Render) OR fallback to keyFile (Local)
+    credentials,
+    keyFile: credentials ? undefined : keyPath,
     scopes: ['https://www.googleapis.com/auth/drive.readonly'],
 });
 const drive = google.drive({ version: 'v3', auth });
