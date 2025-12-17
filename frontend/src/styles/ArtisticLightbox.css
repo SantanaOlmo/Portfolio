@@ -1,0 +1,506 @@
+/* Lightbox Container */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Main Layout - Relative for absolute children */
+.lightbox-main-layout {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    /* Pass clicks to overlay */
+}
+
+.lightbox-main-layout>* {
+    pointer-events: auto;
+}
+
+/* Close Button */
+.lightbox-close-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 1005;
+    line-height: 1;
+    opacity: 0.8;
+    transition: all 0.2s;
+}
+
+.lightbox-close-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* ----- Left Area: Admin Controls ----- */
+.lightbox-controls-area {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    z-index: 1002;
+    display: flex;
+    justify-content: center;
+}
+
+.control-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px 10px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.float-btn {
+    background: none;
+    border: none;
+    color: #eee;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 10px;
+    gap: 5px;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+
+.float-btn:hover {
+    opacity: 1;
+    color: var(--color-primary, #4facfe);
+    transform: scale(1.1);
+}
+
+.float-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ----- Center Area: Image ----- */
+.lightbox-image-area {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: padding 0.3s ease;
+    box-sizing: border-box;
+    /* Ensure padding is included in width calculation */
+}
+
+/* 
+   CRITICAL FIX: Prevent overlap. 
+   If info is present, we must reserve space for it.
+   Calculation: Right Margin of Card (12vw) + Card Width (320px) + Gap (20px)
+*/
+.lightbox-main-layout.has-info .lightbox-image-area {
+    padding-right: calc(5vw + 340px);
+    /* Reduced padding to minimize off-centering */
+    padding-left: 40px;
+}
+
+.lightbox-image-container {
+    position: relative;
+    transition: all 0.3s ease;
+    width: 100%;
+    /* Take up available space inside the padded area */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    /* Ensure it scales down effectively */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, clip-path 0.3s ease;
+}
+
+.lightbox-image.cropping {
+    outline: 2px dashed var(--color-primary, #4facfe);
+}
+
+/* Crop Interface */
+.crop-panel {
+    position: absolute;
+    top: 20px;
+    left: 100px;
+    background: rgba(30, 30, 30, 0.95);
+    padding: 20px;
+    border-radius: 12px;
+    width: 250px;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 1003;
+}
+
+.crop-row {
+    margin-bottom: 15px;
+}
+
+.crop-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+.crop-row input {
+    width: 100%;
+    cursor: pointer;
+}
+
+.crop-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.btn-mini {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-save {
+    background: var(--color-primary, #4facfe);
+    color: white;
+}
+
+.btn-cancel {
+    background: #333;
+    color: #ccc;
+}
+
+
+/* ----- Right Area: Tech Sheet (Cartela) ----- */
+.lightbox-info-area {
+    position: absolute;
+    right: 5vw;
+    /* Moved closer to edge to allow image to be more centered */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    max-height: 90vh;
+    z-index: 1002;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.cartela-card {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid #333;
+    overflow-y: auto;
+    max-height: 80vh;
+    position: relative;
+    /* For Close Button */
+}
+
+.cartela-head {
+    border-bottom: 1px solid #333;
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.cartela-input,
+.cartela-textarea {
+    background: transparent;
+    border: none;
+    color: inherit;
+    width: 100%;
+    font-family: inherit;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.cartela-input:focus,
+.cartela-textarea:focus {
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+}
+
+.cartela-title {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: #fff;
+    margin: 0;
+}
+
+.cartela-year {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 5px;
+    display: block;
+}
+
+.cartela-field-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.cartela-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.btn-cartela-save {
+    background: #333;
+    color: #888;
+    border: 1px solid #444;
+    padding: 8px;
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cartela-save:hover {
+    background: #444;
+    color: white;
+}
+
+.btn-cartela-save.active {
+    background: var(--color-primary, #2ecc71);
+    color: white;
+    border-color: transparent;
+}
+
+/* Read-only mode (User View) */
+.cartela-card.read-only {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+
+.cartela-card.read-only .cartela-title {
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    /* Better readability on any image bg if overlap happens, or just nice contrast */
+}
+
+.cartela-card.read-only .cartela-text,
+.cartela-card.read-only .cartela-year,
+.cartela-card.read-only .cartela-field-label {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Close Button on Mobile Cartela */
+.cartela-close-mobile {
+    display: none;
+    /* Hidden by default */
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Toggle Info Button */
+.mobile-info-toggle {
+    display: none;
+    /* Hidden on Desktop */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 10px 20px;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    z-index: 2001;
+    font-weight: 600;
+}
+
+.mobile-info-toggle:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    /* Trigger below 900px */
+    .lightbox-main-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 1. Reset Image Area padding to fully center image */
+    .lightbox-main-layout.has-info .lightbox-image-area,
+    .lightbox-image-area {
+        height: 100vh;
+        width: 100vw;
+        padding: 20px !important;
+        /* Just slight safe area */
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .lightbox-image {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+
+    /* 2. Hide controls if needed, or move them */
+    .lightbox-controls-area {
+        position: absolute;
+        left: 20px;
+        top: 80px;
+        /* Below close btn */
+        transform: none;
+        width: 40px;
+        height: auto;
+        padding: 0;
+    }
+
+    /* 3. Info Area Hidden by default, or Overlay when visible */
+    .lightbox-info-area {
+        display: none;
+        /* Hidden initially */
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+        width: auto;
+        max-width: 90vw;
+        height: auto;
+        max-height: 60vh;
+        transform: none;
+    }
+
+    /* When toggled visible */
+    .lightbox-info-area.mobile-visible {
+        display: flex !important;
+        /* As floating card */
+        bottom: 90px;
+        /* Above toggle button */
+        right: 20px;
+        background: transparent;
+    }
+
+    /* On mobile, Cartela always needs background to be readable over image */
+    /* Remove read-only transparency for mobile overlay IF we want readability */
+    /* User said "close with X button". Let's give it a background again just for mobile popup feel? 
+       Or keep transparent if user insisted? 
+       "if pulsamos en el boton sale la ficha tecnica flotante" - implies a card.
+       I will force background on mobile for readability.
+    */
+    .cartela-card,
+    .cartela-card.read-only {
+        background-color: rgba(20, 20, 20, 0.95);
+        border: 1px solid #333;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        padding: 20px;
+        width: 300px;
+        /* Fixed width for mobile card */
+        max-width: 90vw;
+    }
+
+    .cartela-card.read-only .cartela-title,
+    .cartela-card.read-only .cartela-text {
+        text-shadow: none;
+        /* Reset shadow since we have bg */
+    }
+
+    /* Show Mobile Close Button */
+    .cartela-close-mobile {
+        display: block;
+    }
+
+    /* Show Toggle Button */
+    .mobile-info-toggle {
+        display: flex;
+    }
+}
+
+/* Success Notification Toast */
+.lightbox-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #4caf50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+    animation: fadeIn 0.3s ease-out, fadeOut 0.3s ease-in 2.7s;
+    pointer-events: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}

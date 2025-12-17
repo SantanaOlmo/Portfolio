@@ -1,0 +1,169 @@
+/* ... existing styles ... */
+
+.orbit-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    /* Occupy full hero space */
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    cursor: grab;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* This centers the ring */
+    pointer-events: none;
+    /* Allow clicks to pass through empty space */
+}
+
+.hero-bg-img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    /* Fill the screen */
+    z-index: -10;
+    /* Behind everything */
+    pointer-events: none;
+}
+
+/* ... keep center-img, orbit-center ... */
+
+.orbit-scaler {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+    pointer-events: auto;
+    /* Re-enable clicks on content */
+}
+
+/* ... media queries ... */
+
+/* ... */
+
+.orbit-center {
+    position: absolute;
+    bottom: 0;
+    /* Anchor to bottom */
+    left: 50%;
+    top: auto;
+    /* Remove top centering */
+    transform: translateX(-50%) translateZ(0);
+    width: auto;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Align image to bottom */
+    pointer-events: none;
+    z-index: 0;
+}
+
+.center-img {
+    width: auto;
+    height: 100vh;
+    max-width: none;
+    object-fit: contain;
+    transform: none;
+    /* Remove previous centering transform */
+    display: block;
+}
+
+.orbit-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    /* Key for children to be in 3D space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* No transition here on purpose for smooth dragging */
+}
+
+.orbit-item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    /* Centering */
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    /* Interaction indication */
+    /* Backface visibility logic handled by rotation */
+}
+
+.orbit-item.with-bg {
+    background-color: white;
+    border-radius: 8px;
+    /* Slight rounded corners for better look */
+    padding: 5px;
+    /* Ensure content doesn't touch edges */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    /* optional lift */
+}
+
+.orbit-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Ensure logo fits in square */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s;
+}
+
+.orbit-item:hover img {
+    transform: scale(1.2);
+}
+
+/* Tooltip Styling */
+.orbit-tooltip {
+    position: absolute;
+    bottom: -45px;
+    /* Further down from the icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 3px 8px;
+    /* Smaller padding */
+    border-radius: 4px;
+    font-size: 11px;
+    /* Smaller text */
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    /* Add transform transition for nice effect */
+    text-transform: capitalize;
+    z-index: 100;
+}
+
+/* Triangle Arrow pointing up */
+.orbit-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    /* At the top of the tooltip */
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent rgba(0, 0, 0, 0.8) transparent;
+}
+
+.orbit-item:hover .orbit-tooltip {
+    opacity: 1;
+    bottom: -40px;
+    /* Slight float up animation on hover */
+}

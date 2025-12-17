@@ -1,0 +1,47 @@
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    /* Allow content to dictate height */
+    display: flex;
+    align-items: center;
+    /* keep vertical center alignment */
+    justify-content: space-between;
+    padding: 15px 40px;
+    /* Reduced vertical padding, close to top */
+    background-color: transparent;
+    z-index: 1000;
+}
+
+.header-logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--header-text-color, var(--color-text-primary));
+    text-shadow: var(--header-text-shadow, none);
+}
+
+.header-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--header-text-color, var(--color-text-primary));
+    text-shadow: var(--header-text-shadow, none);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--header-text-color, var(--color-text-secondary));
+    /* Adjust for hover if needed, but keeping consistent color is safer for the "white" requirement */
+    border-bottom-color: var(--header-active-border, var(--color-text-primary));
+}

@@ -1,0 +1,19 @@
+-- Run these commands in your Supabase SQL Editor to update the 'obras' table.
+
+ALTER TABLE obras
+ADD COLUMN IF NOT EXISTS rotation INTEGER DEFAULT 0;
+
+ALTER TABLE obras
+ADD COLUMN IF NOT EXISTS crop_top INTEGER DEFAULT 0;
+
+ALTER TABLE obras
+ADD COLUMN IF NOT EXISTS crop_right INTEGER DEFAULT 0;
+
+ALTER TABLE obras
+ADD COLUMN IF NOT EXISTS crop_bottom INTEGER DEFAULT 0;
+
+ALTER TABLE obras
+ADD COLUMN IF NOT EXISTS crop_left INTEGER DEFAULT 0;
+
+ALTER TABLE obras
+ADD COLUMN IF NOT EXISTS ficha_tecnica JSONB DEFAULT '{}'::jsonb;

@@ -1,0 +1,53 @@
+.contact-section {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-bg-secondary);
+    /* Matches Hero background */
+}
+
+.contact-icons {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.icon-link {
+    color: var(--color-text-secondary);
+    transition: transform 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-link:hover {
+    transform: translateY(-5px);
+    color: var(--color-text-primary);
+}
+
+/* Optional Brand Colors on Hover */
+.icon-link.github:hover {
+    color: #333;
+}
+
+.icon-link.gmail:hover {
+    color: #EA4335;
+}
+
+.icon-link.whatsapp:hover {
+    color: #25D366;
+}
+
+.icon-link.linkedin:hover {
+    color: #0077B5;
+}
+
+.icon-link.facebook:hover {
+    color: #1877F2;
+}
+
+[data-theme='dark'] .icon-link.github:hover {
+    color: #fff;
+}

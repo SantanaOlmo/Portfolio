@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Hegarty&display=swap');
+
+.bbh-hegarty-regular {
+  font-family: "BBH Hegarty", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --color-bg-primary: #fff;
+  --color-bg-secondary: #fdfbf7;
+  /* Broken white/beige */
+  --color-text-primary: #333;
+  --color-text-secondary: #666;
+  --header-height: 80px;
+  scrollbar-gutter: stable;
+  /* Fixes Scrollbar Jump CLS */
+}
+
+[data-theme='dark'] {
+  --color-bg-primary: #121212;
+  --color-bg-secondary: #1e1e1e;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #aaaaaa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  line-height: 1.5;
+  transition: background-color 0.3s, color 0.3s;
+  caret-color: transparent;
+  /* Hides blinking cursor globally */
+  -webkit-tap-highlight-color: transparent;
+  /* Removes tap highlight on mobile */
+}
+
+/* Restore caret for inputs */
+input,
+textarea,
+[contenteditable] {
+  caret-color: auto;
+}
+
+/* Prevent selecting images */
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+  /* Prevent dragging ghost image */
+}
+
+/* Utility to ensure full height */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
