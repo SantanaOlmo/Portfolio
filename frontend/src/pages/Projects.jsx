@@ -16,7 +16,7 @@ const Projects = () => {
 
   useEffect(() => {
     const fetchCarousel = async () => {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
       const { data } = await supabase
         .from('obras')
         .select('id, drive_id, url_directa')
@@ -25,7 +25,7 @@ const Projects = () => {
       if (data) {
         const processed = data.map(img => ({
           ...img,
-          url: img.drive_id ? `${apiUrl}/api/drive/image/${img.drive_id}` : img.url_directa
+          url: img.drive_id ? `${apiUrl}/api/portfolio/drive/image/${img.drive_id}` : img.url_directa
         }));
         setCarouselImages(processed);
       }

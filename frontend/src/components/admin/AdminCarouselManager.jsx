@@ -40,7 +40,7 @@ const AdminCarouselManager = () => {
         }
     };
 
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
     return (
         <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
@@ -56,7 +56,7 @@ const AdminCarouselManager = () => {
 
                     {carouselImages.map(img => {
                         const proxyUrl = img.drive_id
-                            ? `${apiUrl}/api/drive/image/${img.drive_id}`
+                            ? `${apiUrl}/api/portfolio/drive/image/${img.drive_id}`
                             : img.url_directa;
 
                         return (

@@ -42,14 +42,14 @@ export const useArtisticImages = () => {
             });
 
             // Base API URL for Backend Proxy
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
             sortedData.forEach(item => {
                 const { id, drive_id, url_directa, titulo, tags, puntuacion, oculto, width, height, rotation, crop_top, crop_right, crop_bottom, crop_left, ficha_tecnica, is_carousel } = item;
 
                 // Construct Proxy URL if drive_id exists
                 const proxyUrl = drive_id
-                    ? `${apiUrl}/api/drive/image/${drive_id}`
+                    ? `${apiUrl}/api/portfolio/drive/image/${drive_id}`
                     : url_directa;
 
                 // tags is an array of objects from DB

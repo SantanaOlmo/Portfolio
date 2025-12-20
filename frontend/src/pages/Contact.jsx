@@ -9,12 +9,12 @@ export default function Contact() {
   const handleSubmit = async e => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:5000/api/messages", {
+      const res = await fetch("http://localhost:3000/api/portfolio/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form)
       });
-      if(res.ok) {
+      if (res.ok) {
         setStatus("Mensaje enviado!");
         setForm({ name: "", email: "", message: "" });
       } else setStatus("Error al enviar mensaje");
